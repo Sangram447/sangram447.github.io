@@ -1,46 +1,31 @@
-# Astro Starter Kit: Basics
+# Sangramsing Dhanawat
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal engineering and research portfolio.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## About
 
-## 🚀 Project Structure
+Instrumentation and Control Engineering student at
+COEP Technological University, Pune.
 
-Inside of your Astro project, you'll see the following folders and files:
+Research interests include:
+- Control Systems
+- Robotics
+- Dynamical Systems
+- System Identification
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Website
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+https://sangramsingdhanawat.com
 
-## 🧞 Commands
+## Technologies
 
-All commands are run from the root of the project, from a terminal:
+- Astro
+- HTML and CSS
+- JavaScript
+- Git and GitHub
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Local Development
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```bash
+npm install
+npm run dev
