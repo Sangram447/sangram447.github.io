@@ -1,11 +1,1155 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Sangramsing Dhanawat, an Instrumentation and Control Engineering student interested in robotics, control systems and research." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Sangramsing Dhanawat | Engineering & Research</title>
+</head>
 
-<Layout>
-	<Welcome />
-</Layout>
+<body>
+  <div class="container">
+
+    <!-- NAVIGATION -->
+    <header class="navigation">
+      <a class="logo" href="#home">SD.</a>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <span class="nav-note">ENGINEERING PORTFOLIO · 2026–27</span>
+    </header>
+
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero" id="home">
+
+        <div class="eyebrow">
+			<span class="status-dot"></span>
+			INSTRUMENTATION & CONTROL ENGINEERING
+		  </div>
+		  
+		  <div class="hero-main">
+			<div class="hero-copy">
+		  
+			  <p class="greeting">Hello, I'm</p>
+		  
+			  <h1>Sangramsing Dhanawat.</h1>
+		  
+			  <div class="hero-bottom">
+				<p class="hero-description">
+				  An engineering student interested in control systems,
+				  robotics and dynamical systems. Exploring how mathematical
+				  ideas can translate into practical engineering solutions.
+				</p>
+		  
+				<div class="hero-actions">
+				  <a class="button button-primary" href="#projects">
+					EXPLORE MY WORK ↗
+				  </a>
+				  <a class="button button-secondary"
+					 href="https://github.com/Sangram447"
+					 target="_blank" rel="noopener noreferrer">
+					GITHUB PROFILE ↗
+				  </a>
+				</div>
+			  </div>
+		  
+			</div>
+		  
+			<img
+			  class="portrait"
+			  src="/portrait.png"
+			  alt="Portrait of Sangramsing Dhanawat"
+			/>
+		  </div>
+		  
+		  <div class="hero-footer">
+			<span>PUNE, INDIA</span>
+			<span>01 / 06</span>
+		  </div>
+
+      </section>
+
+
+      <!-- ABOUT -->
+      <section class="section" id="about">
+
+        <div class="section-label">
+          <span>01</span>
+          ABOUT
+        </div>
+
+        <div class="section-body">
+
+          <h2>
+            Understanding systems.<br />
+            <span>Building engineering solutions.</span>
+          </h2>
+
+          <p>
+            I am pursuing a Bachelor of Technology in Instrumentation
+            and Control Engineering at COEP Technological University,
+            Pune.
+          </p>
+
+          <p>
+            My interests lie at the intersection of control theory,
+            robotics, system modelling and engineering implementation.
+            I enjoy studying the mathematical foundations of engineering
+            problems and translating theoretical concepts into
+            practical systems.
+          </p>
+
+          <p>
+            Currently, I am working on the robust balance and walking
+            control of a NAO humanoid robot, combining control theory,
+            simulation and hardware implementation.
+          </p>
+
+          <div class="education">
+            <div class="education-label">EDUCATION</div>
+            <div>
+              <strong>COEP Technological University</strong>
+              <p>B.Tech. · Instrumentation and Control Engineering</p>
+              <p>Expected graduation: August 2027</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- RESEARCH -->
+      <section class="section" id="research">
+
+        <div class="section-label">
+          <span>02</span>
+          RESEARCH INTERESTS
+        </div>
+
+        <div class="section-body">
+
+          <h2>Areas of interest.</h2>
+
+          <div class="interest-list">
+
+            <article class="interest">
+              <span class="number">01</span>
+              <div>
+                <h3>Control Systems</h3>
+                <p>
+                  Robust control, sliding mode control,
+                  disturbance estimation and control system design.
+                </p>
+              </div>
+            </article>
+
+            <article class="interest">
+              <span class="number">02</span>
+              <div>
+                <h3>Robotics</h3>
+                <p>
+                  Humanoid robotics, balance control,
+                  locomotion and robot dynamics.
+                </p>
+              </div>
+            </article>
+
+            <article class="interest">
+              <span class="number">03</span>
+              <div>
+                <h3>System Modelling</h3>
+                <p>
+                  System identification, mathematical modelling
+                  and simulation of dynamical systems.
+                </p>
+              </div>
+            </article>
+
+            <article class="interest">
+              <span class="number">04</span>
+              <div>
+                <h3>Instrumentation</h3>
+                <p>
+                  Sensors, measurement systems,
+                  process control and industrial automation.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PROJECTS -->
+      <section class="section" id="projects">
+
+        <div class="section-label">
+          <span>03</span>
+          SELECTED WORK
+        </div>
+
+        <div class="section-body">
+
+          <div class="section-heading">
+            <h2>Projects & engineering work.</h2>
+            <span class="small-note">03 PROJECTS</span>
+          </div>
+
+
+          <!-- PROJECT 1 -->
+          <article class="project">
+
+            <div class="project-top">
+              <span>01 / ROBOTICS & CONTROL</span>
+              <span class="status ongoing">ONGOING</span>
+            </div>
+
+            <h3>
+              Robust Balance & Walking Control
+              of NAO Humanoid Robot
+            </h3>
+
+            <p>
+              A research and engineering project investigating robust
+              balance and walking control of a NAO humanoid robot using
+              Sliding Mode Control (SMC) and an Uncertainty and
+              Disturbance Estimator (UDE).
+            </p>
+
+            <p>
+              The work includes controller development, mathematical
+              modelling and simulation, followed by hardware
+              implementation on the NAO humanoid robot.
+            </p>
+
+            <div class="tags">
+              <span>Sliding Mode Control</span>
+              <span>UDE</span>
+              <span>Humanoid Robotics</span>
+              <span>MATLAB</span>
+              <span>Simulink</span>
+            </div>
+
+            <div class="project-bottom">
+              <span>COEP · DRDO COLLABORATION</span>
+              <span>2026 — 2027</span>
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 2 -->
+          <article class="project">
+
+            <div class="project-top">
+              <span>02 / SYSTEM IDENTIFICATION</span>
+              <span class="status completed">ACADEMIC WORK</span>
+            </div>
+
+            <h3>System Identification of a Distillation Column</h3>
+
+            <p>
+              Investigated dynamic process modelling using
+              distillation column data. Developed ARX and
+              second-order-plus-dead-time (SOPDT) models using
+              MATLAB System Identification Toolbox.
+            </p>
+
+            <div class="tags">
+              <span>System Identification</span>
+              <span>ARX</span>
+              <span>SOPDT</span>
+              <span>MATLAB</span>
+            </div>
+
+            <div class="project-bottom">
+              <span>PROCESS CONTROL</span>
+              <span>ACADEMIC PROJECT</span>
+            </div>
+
+          </article>
+
+
+          <!-- PROJECT 3 -->
+          <article class="project">
+
+            <div class="project-top">
+              <span>03 / PROCESS INSTRUMENTATION</span>
+              <span class="status completed">ACADEMIC WORK</span>
+            </div>
+
+            <h3>Cascade Temperature Control of a Heat Exchanger</h3>
+
+            <p>
+              Instrumentation and control design involving cascade
+              temperature control, process measurement, control loops
+              and instrumentation documentation for a heat exchanger.
+            </p>
+
+            <div class="tags">
+              <span>Process Control</span>
+              <span>Instrumentation</span>
+              <span>Temperature Control</span>
+            </div>
+
+            <div class="project-bottom">
+              <span>PROCESS CONTROL ENGINEERING</span>
+              <span>ACADEMIC PROJECT</span>
+            </div>
+
+          </article>
+
+          <p class="project-note">
+            Detailed technical documentation, diagrams, results
+            and implementation photographs will be added to
+            individual project pages.
+          </p>
+
+        </div>
+      </section>
+
+
+      <!-- EXPERIENCE -->
+      <section class="section" id="experience">
+
+        <div class="section-label">
+          <span>04</span>
+          EXPERIENCE
+        </div>
+
+        <div class="section-body">
+
+          <h2>Academic & research journey.</h2>
+
+          <div class="timeline">
+
+            <article class="timeline-item">
+              <span class="timeline-date">2026 — 2027</span>
+              <div>
+                <h3>Humanoid Robotics Research Project</h3>
+                <p>
+                  COEP–DRDO collaborative project on robust balance
+                  and walking control of a NAO humanoid robot.
+                </p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-date">2023 — PRESENT</span>
+              <div>
+                <h3>COEP Technological University</h3>
+                <p>
+                  Bachelor of Technology in Instrumentation
+                  and Control Engineering, Pune.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SKILLS -->
+      <section class="section" id="skills">
+
+        <div class="section-label">
+          <span>05</span>
+          TECHNICAL SKILLS
+        </div>
+
+        <div class="section-body">
+
+          <h2>Tools & methods.</h2>
+
+          <div class="skill-list">
+
+            <div class="skill-row">
+              <span>SIMULATION & ENGINEERING</span>
+              <p>MATLAB · Simulink · Simscape Multibody</p>
+            </div>
+
+            <div class="skill-row">
+              <span>PROGRAMMING</span>
+              <p>Python · C++</p>
+            </div>
+
+            <div class="skill-row">
+              <span>CONTROL & MODELLING</span>
+              <p>
+                Sliding Mode Control · System Identification ·
+                Mathematical Modelling · Process Control
+              </p>
+            </div>
+
+            <div class="skill-row">
+              <span>DEVELOPMENT TOOLS</span>
+              <p>Git · GitHub · VS Code · LaTeX</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- CONTACT -->
+      <section class="contact-section" id="contact">
+
+        <div class="section-label">
+          <span>06</span>
+          CONTACT
+        </div>
+
+        <div class="contact-body">
+
+          <p class="contact-kicker">RESEARCH · ENGINEERING · COLLABORATION</p>
+
+          <h2>Let's connect.</h2>
+
+          <p>
+            Interested in connecting with researchers, engineers
+            and people working on interesting engineering problems.
+          </p>
+
+          <div class="contact-actions">
+
+            <a class="button button-red"
+               href="https://github.com/Sangram447"
+               target="_blank"
+               rel="noopener noreferrer">
+              GITHUB PROFILE ↗
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <a class="logo" href="#home">SD.</a>
+
+      <span>DESIGNED & BUILT BY SANGRAMSING DHANAWAT</span>
+
+      <a href="#home">BACK TO TOP ↑</a>
+
+      <span>© 2026–2027</span>
+
+    </footer>
+
+  </div>
+
+
+  <style>
+    /* =================================
+       GLOBAL SETTINGS
+    ================================= */
+
+    :global(*) {
+      box-sizing: border-box;
+    }
+
+    :global(html) {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+      background: #ffffff;
+    }
+
+    :global(body) {
+      margin: 0;
+      background: #ffffff;
+      color: #252522;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    :global(a) {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 6%;
+    }
+
+    /* =================================
+       NAVIGATION
+    ================================= */
+
+    .navigation {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border-bottom: 1px solid #deded9;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: -2px;
+    }
+
+    .navigation nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 23px;
+    }
+
+    .navigation nav a {
+      font-size: 13px;
+      color: #45453f;
+    }
+
+    .navigation nav a:hover {
+      color: #34734b;
+    }
+
+    .nav-note,
+    .eyebrow,
+    .hero-footer,
+    .section-label,
+    .project-top,
+    .project-bottom,
+    .timeline-date,
+    .skill-row > span,
+    .contact-kicker,
+    .footer,
+    .small-note {
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      letter-spacing: 0.7px;
+    }
+
+    .nav-note {
+      color: #77776f;
+      white-space: nowrap;
+    }
+
+    /* =================================
+       HERO
+    ================================= */
+
+    .hero {
+      padding: 76px 0 25px;
+      min-height: 445px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #65655d;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34734b;
+    }
+
+    .greeting {
+      margin: 0 0 5px;
+      color: #68685f;
+      font-family: Georgia, serif;
+      font-size: 21px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #252522;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 6vw, 66px);
+      font-weight: normal;
+      font-style: normal;
+      letter-spacing: -2px;
+      line-height: 1.08;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      margin-top: 24px;
+    }
+
+    .hero-description {
+      max-width: 600px;
+      margin: 0;
+      color: #575750;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero-actions,
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 15px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .button-primary {
+      color: white;
+      background: #34734b;
+      border-color: #34734b;
+    }
+
+    .button-primary:hover {
+      background: #28583a;
+    }
+
+    .button-secondary {
+      color: #252522;
+      background: white;
+      border-color: #aaa99f;
+    }
+
+    .button-secondary:hover {
+      background: #f0f0ec;
+    }
+
+    .button-red {
+      color: white;
+      background: #963f35;
+      border-color: #963f35;
+    }
+
+    .button-red:hover {
+      background: #773028;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      color: #77776f;
+      border-bottom: 1px solid #deded9;
+      padding-bottom: 12px;
+      margin-top: auto;
+    }
+
+    /* =================================
+       COMMON SECTIONS
+    ================================= */
+
+    .section {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 28px;
+      padding: 57px 0;
+      border-bottom: 1px solid #deded9;
+    }
+
+    .section-label {
+      display: flex;
+      gap: 12px;
+      padding-top: 7px;
+      color: #55564e;
+    }
+
+    .section-label span {
+      color: #88887e;
+    }
+
+    .section-body {
+      max-width: 820px;
+    }
+
+    .section-body h2,
+    .contact-body h2 {
+      margin: 0 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(29px, 3.5vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      font-weight: normal;
+      color: #252522;
+    }
+
+    .section-body > p {
+      color: #55554f;
+      max-width: 730px;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    /* =================================
+       EDUCATION
+    ================================= */
+
+    .education {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 20px;
+      padding-top: 20px;
+      margin-top: 25px;
+      border-top: 1px solid #deded9;
+      font-size: 14px;
+    }
+
+    .education-label {
+      color: #77776f;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+    }
+
+    .education strong {
+      font-size: 15px;
+    }
+
+    .education p {
+      margin: 3px 0;
+      color: #66665f;
+      font-size: 14px;
+    }
+
+    /* =================================
+       RESEARCH INTERESTS
+    ================================= */
+
+    .interest-list {
+      border-top: 1px solid #deded9;
+    }
+
+    .interest {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #e7e7e3;
+    }
+
+    .number {
+      color: #85857b;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+    }
+
+    .interest h3,
+    .timeline-item h3 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: normal;
+    }
+
+    .interest p,
+    .timeline-item p {
+      margin: 4px 0 0;
+      color: #62625b;
+      font-size: 14px;
+    }
+
+    /* =================================
+       PROJECTS
+    ================================= */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .small-note {
+      color: #77776f;
+    }
+
+    .project {
+      padding: 22px 0 19px;
+      margin-top: 8px;
+      border-top: 1px solid #deded9;
+    }
+
+    .project-top,
+    .project-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #66665f;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+    }
+
+    .ongoing {
+      color: #28633e;
+      background: #e7f0e8;
+      border: 1px solid #bbd0bd;
+    }
+
+    .completed {
+      color: #68685e;
+      background: #f2f2ef;
+      border: 1px solid #d9d9d2;
+    }
+
+    .project h3 {
+      max-width: 720px;
+      margin: 17px 0 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(23px, 2.5vw, 29px);
+      line-height: 1.3;
+      font-weight: normal;
+    }
+
+    .project > p {
+      max-width: 720px;
+      color: #585850;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 15px 0;
+    }
+
+    .tags span {
+      padding: 4px 9px;
+      border: 1px solid #deded9;
+      border-radius: 2px;
+      color: #55554e;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+    }
+
+    .project-bottom {
+      padding-top: 13px;
+      border-top: 1px solid #eeeeeb;
+      color: #77776f;
+      font-size: 12px;
+    }
+
+    .project-note {
+      color: #77776f;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    /* =================================
+       EXPERIENCE
+    ================================= */
+
+    .timeline {
+      border-top: 1px solid #deded9;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 20px;
+      padding: 19px 0;
+      border-bottom: 1px solid #e7e7e3;
+    }
+
+    .timeline-date {
+      color: #77776f;
+    }
+
+    /* =================================
+       SKILLS
+    ================================= */
+
+    .skill-list {
+      border-top: 1px solid #deded9;
+    }
+
+    .skill-row {
+      padding: 16px 0;
+      border-bottom: 1px solid #e7e7e3;
+    }
+
+    .skill-row > span {
+      color: #77776f;
+    }
+
+    .skill-row p {
+      margin: 6px 0 0;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* =================================
+       CONTACT
+    ================================= */
+
+    .contact-section {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 28px;
+      padding: 65px 0;
+    }
+
+    .contact-body {
+      max-width: 700px;
+    }
+
+    .contact-kicker {
+      color: #77776f;
+    }
+
+    .contact-body h2 {
+      font-size: clamp(36px, 5vw, 52px);
+      margin: 12px 0;
+    }
+
+    .contact-body > p:not(.contact-kicker) {
+      color: #585850;
+      font-size: 15px;
+      max-width: 550px;
+    }
+
+    .contact-actions {
+      margin-top: 22px;
+    }
+
+    /* =================================
+       FOOTER
+    ================================= */
+
+    .footer {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-top: 1px solid #deded9;
+      color: #77776f;
+    }
+
+    .footer .logo {
+      color: #252522;
+      font-size: 23px;
+    }
+
+    .footer a:not(.logo):hover {
+      color: #34734b;
+    }
+
+    /* =================================
+       ACCESSIBILITY
+    ================================= */
+
+    a:focus-visible {
+      outline: 3px solid #963f35;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :global(html) {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
+    /* =================================
+       MOBILE RESPONSIVENESS
+    ================================= */
+
+    @media (max-width: 760px) {
+
+      .container {
+        padding: 0 5%;
+      }
+
+      .navigation {
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .navigation nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .navigation nav a {
+        font-size: 12px;
+      }
+
+      .nav-note {
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: 420px;
+        padding-top: 65px;
+      }
+
+      .hero h1 {
+        font-size: clamp(43px, 10vw, 58px);
+        letter-spacing: -1.5px;
+      }
+
+      .hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .button {
+        font-size: 11px;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 43px 0;
+      }
+
+      .section-body h2 {
+        font-size: 31px;
+      }
+
+      .education {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .contact-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 50px 0;
+      }
+
+      .footer {
+        justify-content: flex-start;
+        padding: 18px 0;
+      }
+    }
+
+/* HERO PHOTO LAYOUT */
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  align-items: center;
+  gap: 55px;
+  margin: 12px 0 25px;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 4.3vw, 58px);
+  white-space: nowrap;
+}
+
+.hero-bottom {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid #deded9;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr) 145px;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 7vw, 43px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+  }
+
+  .portrait {
+    width: 145px;
+  }
+}
+
+
+  </style>
+
+</body>
+</html>
