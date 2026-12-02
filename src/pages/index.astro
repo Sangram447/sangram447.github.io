@@ -14,23 +14,26 @@
   <div class="container">
 
     <!-- NAVIGATION -->
-    <header class="navigation">
-      <a class="logo" href="#home">SD.</a>
 
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-		<a href="/cv">CV</a>
-        <a href="#contact">Contact</a>
-		
-      </nav>
+	<header class="navigation">
 
-      <span class="nav-note">ENGINEERING PORTFOLIO · 2026–27</span>
-    </header>
-
+		<div class="brand">
+		  <a class="site-name" href="#home">Sangramsing Dhanawat</a>
+		  <span class="nav-note">ENGINEERING PORTFOLIO · 2026–27</span>
+		</div>
+	  
+		<nav aria-label="Main navigation">
+		  <a href="#about">About</a>
+		  <a href="#research">Research</a>
+		  <a href="#projects">Projects</a>
+		  <a href="#experience">Experience</a>
+		  <a href="#skills">Skills</a>
+		  <a href="/cv">CV</a>
+		  <a href="#contact">Contact</a>
+		</nav>
+	  
+	  </header>
+	  
 
     <main>
 
@@ -70,7 +73,7 @@
 						VIEW MY CV ↗
 					</a>
 				  <a class="button button-secondary"
-   					 href="https://www.linkedin.com/in/sangram-dhanawat-426511285/"
+   					 href="https://www.linkedin.com/in/sangramsingdhanawat/"
    					 target="_blank"
   					 rel="noopener noreferrer">
   					LINKEDIN PROFILE ↗
@@ -659,58 +662,114 @@
        NAVIGATION
     ================================= */
 
-    .navigation {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      border-bottom: 1px solid #deded9;
-    }
 
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: -2px;
-    }
+	/* ========================================
+	STICKY FULL-WIDTH NAVIGATION
+	======================================== */
 
-    .navigation nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 23px;
-    }
+	.navigation {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	isolation: isolate;
 
-    .navigation nav a {
-      font-size: 13px;
-      color: #45453f;
-    }
+	min-height: 80px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 25px;
 
-    .navigation nav a:hover {
-      color: #34734b;
-    }
+	background: transparent;
+	border-bottom: none;
+	}
 
-    .nav-note,
-    .eyebrow,
-    .hero-footer,
-    .section-label,
-    .project-top,
-    .project-bottom,
-    .timeline-date,
-    .skill-row > span,
-    .contact-kicker,
-    .footer,
-    .small-note {
-      font-family: "Courier New", monospace;
-      font-size: 12px;
-      letter-spacing: 0.7px;
-    }
+	/* Extend the white header across the entire screen */
 
-    .nav-note {
-      color: #77776f;
-      white-space: nowrap;
-    }
+	.navigation::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+
+	background: #ffffff;
+	border-bottom: 1px solid #deded9;
+	z-index: -1;
+	pointer-events: none;
+	}
+
+	/* Name and portfolio label */
+
+	.brand {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	line-height: 1.4;
+	}
+
+	.site-name {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 20px;
+	font-weight: bold;
+	letter-spacing: -0.5px;
+	white-space: nowrap;
+	color: #252522;
+	}
+
+	.nav-note {
+	font-family: "Courier New", monospace;
+	font-size: 13px;
+	letter-spacing: 0.4px;
+	color: #77776f;
+	}
+
+	/* Navigation links */
+
+	.navigation nav {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 20px;
+	}
+
+	.navigation nav a {
+	font-size: 14px;
+	color: #45453f;
+	white-space: nowrap;
+	transition: color 0.2s;
+	}
+
+	.navigation nav a:hover {
+	color: #34734b;
+	}
+
+
+
+/* Larger technical labels and section headings */
+
+	.eyebrow,
+	.hero-footer,
+	.section-label,
+	.project-top,
+	.project-bottom,
+	.timeline-date,
+	.skill-row > span,
+	.contact-kicker,
+	.small-note {
+	font-family: "Courier New", monospace;
+	font-size: 14px;
+	letter-spacing: 0.7px;
+	}
+
+	.footer {
+	font-family: "Courier New", monospace;
+	font-size: 12px;
+	letter-spacing: 0.7px;
+	}
+
 
     /* =================================
        HERO
@@ -1032,7 +1091,7 @@
       padding-top: 13px;
       border-top: 1px solid #eeeeeb;
       color: #77776f;
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .project-note {
@@ -1169,85 +1228,53 @@
 
     @media (max-width: 760px) {
 
-      .container {
-        padding: 0 5%;
-      }
+			
+		.navigation {
+		min-height: auto;
+		flex-wrap: wrap;
+		align-items: center;
+		padding: 12px 0;
+		gap: 8px;
+		}
 
-      .navigation {
-        min-height: 70px;
-        flex-wrap: wrap;
-        padding: 12px 0;
-      }
+		.brand {
+		width: 100%;
+		}
 
-      .navigation nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-      }
+		.site-name {
+		font-size: 18px;
+		}
 
-      .navigation nav a {
-        font-size: 12px;
-      }
+		.nav-note {
+		font-size: 12px;
+		}
 
-      .nav-note {
-        font-size: 11px;
-      }
+		.navigation nav {
+		order: 2;
+		width: 100%;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		gap: 8px 17px;
+		}
 
-      .hero {
-        min-height: 420px;
-        padding-top: 65px;
-      }
+		.navigation nav a {
+		font-size: 13px;
+		}
 
-      .hero h1 {
-        font-size: clamp(43px, 10vw, 58px);
-        letter-spacing: -1.5px;
-      }
+		/* Improve section-label readability on smaller screens */
 
-      .hero-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 18px;
-      }
+		.eyebrow,
+		.hero-footer,
+		.section-label,
+		.project-top,
+		.project-bottom,
+		.timeline-date,
+		.skill-row > span,
+		.contact-kicker,
+		.small-note {
+		font-size: 13px;
+		}
 
-      .hero-actions {
-        width: 100%;
-      }
-
-      .button {
-        font-size: 11px;
-      }
-
-      .section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 43px 0;
-      }
-
-      .section-body h2 {
-        font-size: 31px;
-      }
-
-      .education {
-        grid-template-columns: 1fr;
-        gap: 9px;
-      }
-
-      .timeline-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .contact-section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 50px 0;
-      }
-
-      .footer {
-        justify-content: flex-start;
-        padding: 18px 0;
-      }
     }
 
 /* HERO PHOTO LAYOUT */
