@@ -522,6 +522,79 @@
 					evaluated the resulting motion using the WalkMan
 					multibody model.
 				</p>
+
+
+				<!-- DRDO INTERNSHIP VIDEO DEMONSTRATIONS -->
+
+				<div class="drdo-media">
+
+					<div class="drdo-media-heading">
+					SELECTED SIMULATION DEMONSTRATIONS
+					</div>
+				
+					<div class="drdo-video-grid">
+				
+					<!-- WALKMAN MODEL -->
+				
+					<figure class="drdo-video-card">
+				
+						<div class="media-label">
+						01 / WALKMAN MULTIBODY MODEL
+						</div>
+				
+						<video
+						controls
+						playsinline
+						preload="metadata"
+						poster="/projects/drdo/walkman-poster.jpg"
+						>
+						<source
+							src="/projects/drdo/walkman-periodic-walking.mp4"
+							type="video/mp4"
+						/>
+						Your browser does not support video playback.
+						</video>
+				
+						<figcaption>
+						Periodic walking simulation of the WalkMan
+						multibody model, shown in isometric view.
+						</figcaption>
+				
+					</figure>
+				
+				
+					<!-- NAO 3MLIPM MODEL -->
+				
+					<figure class="drdo-video-card">
+				
+						<div class="media-label">
+						02 / NAO HUMANOID · 3MLIPM
+						</div>
+				
+						<video
+						controls
+						playsinline
+						preload="metadata"
+						poster="/projects/drdo/nao-poster.jpg"
+						>
+						<source
+							src="/projects/drdo/nao-3mlipm-open-loop.mp4"
+							type="video/mp4"
+						/>
+						Your browser does not support video playback.
+						</video>
+				
+						<figcaption>
+						Open-loop walking simulation of the NAO humanoid
+						using the three-mass linear inverted pendulum model.
+						</figcaption>
+				
+					</figure>
+				
+					</div>
+				
+				</div>
+  
 			
 				<div class="tags">
 					<span>Humanoid Robotics</span>
@@ -1468,6 +1541,71 @@
 		}
 
 		}
+	
+	
+		/* ========================================
+		DRDO INTERNSHIP VIDEO GALLERY
+		======================================== */
+
+		.drdo-media {
+		margin-top: 24px;
+		padding-top: 18px;
+		border-top: 1px solid #deded9;
+		}
+
+		.drdo-media-heading {
+		margin-bottom: 14px;
+		color: #55554e;
+		font-family: "Courier New", monospace;
+		font-size: 13px;
+		letter-spacing: 0.7px;
+		}
+
+		.drdo-video-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		}
+
+		.drdo-video-card {
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid #deded9;
+		border-radius: 4px;
+		background: #ffffff;
+		}
+
+		.drdo-video-card .media-label {
+		padding: 12px 12px 9px;
+		margin: 0;
+		font-family: "Courier New", monospace;
+		font-size: 12px;
+		color: #55554e;
+		}
+
+		.drdo-video-card video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		background: #eeeeec;
+		}
+
+		.drdo-video-card figcaption {
+		padding: 10px 12px 12px;
+		color: #77776f;
+		font-family: "Courier New", monospace;
+		font-size: 12px;
+		line-height: 1.6;
+		}
+
+		@media (max-width: 600px) {
+		.drdo-video-grid {
+			grid-template-columns: 1fr;
+		}
+		}
+
 
 
 
