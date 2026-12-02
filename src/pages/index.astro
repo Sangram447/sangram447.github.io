@@ -298,48 +298,145 @@
           </article>
 
 
-			<!-- PROJECT 3 -->
-			<article class="project">
+			
+		<!-- PROJECT 3: ECG MONITORING SYSTEM -->
+		<article class="project ecg-project">
 
-				<div class="project-top">
-				<span>03 / BIOMEDICAL INSTRUMENTATION</span>
-				<span class="status completed">ENGINEERING PROJECT</span>
+			<div class="project-top">
+			<span>03 / BIOMEDICAL INSTRUMENTATION</span>
+			<span class="status completed">ENGINEERING PROJECT</span>
+			</div>
+		
+			<h3>Portable ECG Monitoring System for Rural Clinics</h3>
+		
+			<p>
+			Developed a modular ECG monitoring platform designed for
+			noisy and power-unstable environments, integrating an
+			analog front-end, analog-to-digital conversion, and
+			ESP32-based embedded processing.
+			</p>
+		
+			<p>
+			Implemented instrumentation-amplifier signal conditioning,
+			analog high-pass and low-pass filtering, digital baseline
+			correction, and 50 Hz interference rejection. Integrated
+			right-leg-drive noise reduction, lead-off detection,
+			battery operation, and ECG record storage and transfer.
+			</p>
+		
+			<!-- TECHNOLOGY TAGS -->
+			<div class="tags">
+			<span>Biomedical Instrumentation</span>
+			<span>Analog Electronics</span>
+			<span>Signal Conditioning</span>
+			<span>ESP32</span>
+			<span>Embedded Systems</span>
+			</div>
+		
+			<!-- FOUR PROJECT PHOTOGRAPHS -->
+			<div class="ecg-gallery">
+		
+			<figure>
+				<img
+				src="/projects/ecg/ecg-01-scope-trace.jpg"
+				alt="ECG waveform observed on an oscilloscope"
+				loading="lazy"
+				/>
+				<figcaption>ECG waveform and oscilloscope measurement</figcaption>
+			</figure>
+		
+			<figure>
+				<img
+				src="/projects/ecg/ecg-02-lab-overview.jpg"
+				alt="Laboratory setup for ECG circuit testing"
+				loading="lazy"
+				/>
+				<figcaption>Laboratory testing setup</figcaption>
+			</figure>
+		
+			<figure>
+				<img
+				src="/projects/ecg/ecg-03-circuit-closeup.jpg"
+				alt="Analog ECG signal conditioning circuit on a breadboard"
+				loading="lazy"
+				/>
+				<figcaption>Analog front-end circuit</figcaption>
+			</figure>
+		
+			<figure>
+				<img
+				src="/projects/ecg/ecg-04-test-setup.jpg"
+				alt="ECG circuit connected to laboratory measurement equipment"
+				loading="lazy"
+				/>
+				<figcaption>Instrumented circuit testing</figcaption>
+			</figure>
+		
+			</div>
+		
+			<!-- VIDEO DEMONSTRATIONS -->
+			<div class="ecg-video-list">
+		
+			<figure class="ecg-video-block">
+		
+				<div class="media-label">
+				01 / CIRCUIT SIMULATOR TESTING
 				</div>
-			
-				<h3>Portable ECG Monitoring System for Rural Clinics</h3>
-			
-				<p>
-				Developed a modular ECG monitoring platform designed for
-				noisy and power-unstable environments, integrating an
-				analog front-end, analog-to-digital conversion, and
-				ESP32-based embedded processing.
-				</p>
-			
-				<p>
-				Implemented instrumentation-amplifier signal conditioning,
-				analog high-pass and low-pass filtering, digital baseline
-				correction, and 50 Hz interference rejection. Integrated
-				right-leg-drive noise reduction, lead-off detection,
-				battery operation, and ECG record storage and transfer.
-				</p>
-			
-				<div class="tags">
-				<span>Biomedical Instrumentation</span>
-				<span>Analog Electronics</span>
-				<span>Signal Conditioning</span>
-				<span>ESP32</span>
-				<span>Embedded Systems</span>
+		
+				<video
+				controls
+				playsinline
+				preload="metadata"
+				poster="/projects/ecg/ecg-02-lab-overview.jpg"
+				>
+				<source
+					src="/projects/ecg/ecg-circuit-simulator.mp4"
+					type="video/mp4"
+				/>
+				Your browser does not support video playback.
+				</video>
+		
+				<figcaption>
+				Testing the ECG circuit using the simulator.
+				</figcaption>
+		
+			</figure>
+		
+			<figure class="ecg-video-block">
+		
+				<div class="media-label">
+				02 / ON-BODY CIRCUIT TESTING
 				</div>
-			
-				<div class="project-bottom">
-				<span>ANALOG & EMBEDDED SYSTEMS</span>
-				<span>ENGINEERING PROJECT</span>
-				</div>
-			
-			</article>
+		
+				<video
+				controls
+				playsinline
+				preload="metadata"
+				poster="/projects/ecg/ecg-01-scope-trace.jpg"
+				>
+				<source
+					src="/projects/ecg/ecg-human-test.mp4"
+					type="video/mp4"
+				/>
+				Your browser does not support video playback.
+				</video>
+		
+				<figcaption>
+				On-body testing and ECG signal acquisition.
+				</figcaption>
+		
+			</figure>
+		
+			</div>
+		
+			<!-- PROJECT FOOTER -->
+			<div class="project-bottom">
+			<span>ANALOG & EMBEDDED SYSTEMS</span>
+			<span>ENGINEERING PROJECT</span>
+			</div>
+		
+		</article>
   
-
-
           <!-- PROJECT 4 -->
           <article class="project">
 
@@ -1213,6 +1310,104 @@
     width: 145px;
   }
 }
+
+
+		/* ========================================
+		ECG PROJECT MEDIA GALLERY
+		======================================== */
+
+		.ecg-gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+		margin: 24px 0;
+		}
+
+		.ecg-gallery figure {
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid #deded9;
+		border-radius: 4px;
+		background: #f5f5f3;
+		}
+
+		.ecg-gallery img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: contain;
+		background: #f5f5f3;
+		}
+
+		.ecg-gallery figcaption,
+		.ecg-video-block figcaption {
+		padding: 9px 11px;
+		color: #77776f;
+		font-family: "Courier New", monospace;
+		font-size: 12px;
+		line-height: 1.5;
+		}
+
+
+		/* ========================================
+		ECG VIDEO PLAYERS
+		======================================== */
+
+		.ecg-video-list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 20px;
+		margin: 24px 0;
+		}
+
+		.ecg-video-block {
+		margin: 0;
+		min-width: 0;
+		}
+
+		.media-label {
+		margin-bottom: 9px;
+		color: #55554e;
+		font-family: "Courier New", monospace;
+		font-size: 12px;
+		letter-spacing: 0.7px;
+		}
+
+		.ecg-video-block video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		background: #171717;
+		border: 1px solid #deded9;
+		border-radius: 4px;
+		}
+
+		.ecg-video-block figcaption {
+		padding-left: 0;
+		}
+
+
+		/* ========================================
+		MOBILE RESPONSIVENESS
+		======================================== */
+
+		@media (max-width: 600px) {
+
+		.ecg-gallery {
+			grid-template-columns: 1fr;
+			gap: 12px;
+		}
+
+		.ecg-gallery img {
+			aspect-ratio: 4 / 3;
+		}
+
+		.ecg-video-list {
+			gap: 18px;
+		}
+
+		}
+
 
 
   </style>
