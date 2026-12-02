@@ -1,0 +1,225 @@
+
+---
+const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae | Sangramsing Dhanawat</title>
+  <meta name="description" content="Curriculum Vitae of Sangramsing Dhanawat." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="topbar">
+      <a class="logo" href="/">SD.</a>
+
+      <a class="back-link" href="/">← BACK TO PORTFOLIO</a>
+    </header>
+
+    <section class="heading">
+      <div>
+        <p class="eyebrow">ENGINEERING · RESEARCH · ROBOTICS</p>
+        <h1>Curriculum Vitae</h1>
+        <p class="subtitle">Sangramsing Dhanawat</p>
+      </div>
+
+      <a class="download" href={cvPath} download>
+        DOWNLOAD PDF ↓
+      </a>
+    </section>
+
+    <div class="document-info">
+      <span>ACADEMIC RESUME</span>
+      <span>PDF DOCUMENT · 2 PAGES</span>
+    </div>
+
+    <section class="viewer">
+      <iframe
+        src={`${cvPath}#toolbar=1&navpanes=0`}
+        title="Sangramsing Dhanawat Curriculum Vitae"
+      ></iframe>
+    </section>
+
+    <p class="mobile-note">
+      Having trouble viewing the document?
+      <a href={cvPath} target="_blank" rel="noopener noreferrer">
+        Open the PDF separately
+      </a>.
+    </p>
+
+    <footer>
+      <span>© 2026–2027 SANGRAMSING DHANAWAT</span>
+      <a href="/">BACK TO HOME ↑</a>
+    </footer>
+
+  </main>
+</body>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    background: #ffffff;
+    color: #252522;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 6%;
+  }
+
+  .topbar {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #deded9;
+  }
+
+  .logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: -2px;
+  }
+
+  .back-link,
+  .eyebrow,
+  .document-info,
+  footer {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: .6px;
+  }
+
+  .back-link {
+    color: #55554f;
+  }
+
+  .heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 38px 0 28px;
+  }
+
+  .eyebrow {
+    color: #34734b;
+  }
+
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: normal;
+    margin: 12px 0 3px;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: #66665f;
+  }
+
+  .download {
+    display: inline-block;
+    padding: 12px 17px;
+    background: #34734b;
+    color: white;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .download:hover {
+    background: #28583a;
+  }
+
+  .document-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    color: #77776f;
+    border-top: 1px solid #deded9;
+    border-bottom: 1px solid #deded9;
+  }
+
+  .viewer {
+    background: #f1f1ef;
+    padding: 18px;
+    margin-top: 15px;
+    border: 1px solid #deded9;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 1000px;
+    border: none;
+    background: white;
+  }
+
+  .mobile-note {
+    font-size: 13px;
+    color: #66665f;
+    text-align: center;
+    margin: 20px 0 35px;
+  }
+
+  .mobile-note a {
+    color: #34734b;
+    text-decoration: underline;
+  }
+
+  footer {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid #deded9;
+    color: #77776f;
+  }
+
+  @media (max-width: 650px) {
+    .heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 35px;
+    }
+
+    .viewer {
+      padding: 5px;
+    }
+
+    iframe {
+      height: 700px;
+    }
+
+    .document-info {
+      font-size: 10px;
+    }
+  }
+</style>
+</html>
