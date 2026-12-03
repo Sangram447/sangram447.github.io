@@ -338,44 +338,56 @@
 		
 			<!-- FOUR PROJECT PHOTOGRAPHS -->
 			<div class="ecg-gallery">
-		
-			<figure>
-				<img
-				src="/projects/ecg/ecg-01-scope-trace.jpg"
-				alt="ECG waveform observed on an oscilloscope"
-				loading="lazy"
-				/>
-				<figcaption>ECG waveform and oscilloscope measurement</figcaption>
-			</figure>
-		
-			<figure>
-				<img
-				src="/projects/ecg/ecg-02-lab-overview.jpg"
-				alt="Laboratory setup for ECG circuit testing"
-				loading="lazy"
-				/>
-				<figcaption>Laboratory testing setup</figcaption>
-			</figure>
-		
-			<figure>
-				<img
-				src="/projects/ecg/ecg-03-circuit-closeup.jpg"
-				alt="Analog ECG signal conditioning circuit on a breadboard"
-				loading="lazy"
-				/>
-				<figcaption>Analog front-end circuit</figcaption>
-			</figure>
-		
-			<figure>
-				<img
-				src="/projects/ecg/ecg-04-test-setup.jpg"
-				alt="ECG circuit connected to laboratory measurement equipment"
-				loading="lazy"
-				/>
-				<figcaption>Instrumented circuit testing</figcaption>
-			</figure>
-		
-			</div>
+
+				<figure>
+				  <button class="image-enlarge-trigger" type="button"
+					aria-label="Enlarge ECG waveform photograph">
+					<img
+					  src="/projects/ecg/ecg-01-scope-trace.jpg"
+					  alt="ECG waveform observed on an oscilloscope"
+					  loading="lazy"
+					/>
+				  </button>
+				  <figcaption>ECG waveform and oscilloscope measurement</figcaption>
+				</figure>
+			  
+				<figure>
+				  <button class="image-enlarge-trigger" type="button"
+					aria-label="Enlarge laboratory setup photograph">
+					<img
+					  src="/projects/ecg/ecg-02-lab-overview.jpg"
+					  alt="Laboratory setup for ECG circuit testing"
+					  loading="lazy"
+					/>
+				  </button>
+				  <figcaption>Laboratory testing setup</figcaption>
+				</figure>
+			  
+				<figure>
+				  <button class="image-enlarge-trigger" type="button"
+					aria-label="Enlarge ECG circuit photograph">
+					<img
+					  src="/projects/ecg/ecg-03-circuit-closeup.jpg"
+					  alt="Analog ECG signal conditioning circuit on a breadboard"
+					  loading="lazy"
+					/>
+				  </button>
+				  <figcaption>Analog front-end circuit</figcaption>
+				</figure>
+			  
+				<figure>
+				  <button class="image-enlarge-trigger" type="button"
+					aria-label="Enlarge instrumented circuit photograph">
+					<img
+					  src="/projects/ecg/ecg-04-test-setup.jpg"
+					  alt="ECG circuit connected to laboratory measurement equipment"
+					  loading="lazy"
+					/>
+				  </button>
+				  <figcaption>Instrumented circuit testing</figcaption>
+				</figure>
+			  
+			  </div>
 		
 			<!-- VIDEO DEMONSTRATIONS -->
 			<div class="ecg-video-list">
@@ -762,6 +774,22 @@
 
   </div>
 
+  <!-- PROJECT IMAGE LIGHTBOX -->
+<dialog class="image-lightbox" id="image-lightbox">
+
+	<button
+	  class="lightbox-close"
+	  type="button"
+	  aria-label="Close enlarged photograph"
+	>
+	  ×
+	</button>
+  
+	<img class="lightbox-image" src="" alt="" />
+  
+	<p class="lightbox-caption"></p>
+  
+  </dialog>
 
   <style>
     /* =================================
@@ -1695,7 +1723,76 @@
 	box-shadow: 0 3px 8px rgba(37, 37, 34, .10);
 	}
 
+		/* ========================================
+	PROJECT IMAGE LIGHTBOX
+	======================================== */
 
+	.image-enlarge-trigger {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: zoom-in;
+	}
+
+	.image-enlarge-trigger:focus-visible {
+	outline: 2px solid #34734b;
+	outline-offset: -3px;
+	}
+
+	.image-lightbox {
+	position: fixed;
+	width: min(94vw, 1100px);
+	max-width: none;
+	max-height: 92vh;
+	margin: auto;
+	padding: 35px 20px 16px;
+	border: 1px solid #deded9;
+	border-radius: 4px;
+	background: #ffffff;
+	box-shadow: 0 12px 45px rgba(0, 0, 0, 0.18);
+	overflow: auto;
+	}
+
+	.image-lightbox::backdrop {
+	background: rgba(25, 25, 23, 0.82);
+	}
+
+	.lightbox-image {
+	display: block;
+	max-width: 100%;
+	max-height: 78vh;
+	width: auto;
+	height: auto;
+	margin: 0 auto;
+	object-fit: contain;
+	}
+
+	.lightbox-caption {
+	margin: 12px 0 0;
+	color: #77776f;
+	text-align: center;
+	font-family: "Courier New", monospace;
+	font-size: 13px;
+	}
+
+	.lightbox-close {
+	position: absolute;
+	top: 5px;
+	right: 12px;
+	padding: 0 6px;
+	border: none;
+	background: transparent;
+	color: #45453f;
+	font-size: 30px;
+	line-height: 1.2;
+	cursor: pointer;
+	}
+
+	.lightbox-close:hover {
+	color: #34734b;
+	}
 
 
   </style>
@@ -1735,6 +1832,53 @@
 			}
 		}
 		});
+
+		/* ========================================
+	PROJECT IMAGE LIGHTBOX
+	======================================== */
+
+	const imageLightbox = document.querySelector("#image-lightbox");
+	const lightboxImage = imageLightbox?.querySelector(".lightbox-image");
+	const lightboxCaption = imageLightbox?.querySelector(".lightbox-caption");
+
+	document.querySelectorAll(".ecg-gallery .image-enlarge-trigger")
+	.forEach((trigger) => {
+
+		trigger.addEventListener("click", () => {
+
+		const image = trigger.querySelector("img");
+
+		if (!image || !imageLightbox || !lightboxImage) return;
+
+		lightboxImage.src = image.currentSrc || image.src;
+		lightboxImage.alt = image.alt;
+
+		const caption = trigger.closest("figure")
+			?.querySelector("figcaption");
+
+		lightboxCaption.textContent =
+			caption?.textContent.trim() || image.alt;
+
+		imageLightbox.showModal();
+
+		});
+
+	});
+
+	/* Close button */
+
+	imageLightbox?.querySelector(".lightbox-close")
+	?.addEventListener("click", () => {
+		imageLightbox.close();
+	});
+
+	/* Close when clicking outside the photograph */
+
+	imageLightbox?.addEventListener("click", (event) => {
+	if (event.target === imageLightbox) {
+		imageLightbox.close();
+	}
+	});
 	</script>
 	
 
