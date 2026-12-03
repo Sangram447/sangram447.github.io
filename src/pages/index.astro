@@ -688,6 +688,39 @@
             and people working on interesting engineering problems.
           </p>
 
+
+			<!-- EMAIL ADDRESS WITH COPY BUTTON -->
+
+			<div class="email-copy-row">
+
+				<a
+				class="email-address"
+				href="mailto:sangramsingdd23.instru@coeptech.ac.in"
+				>
+				sangramsingdd23.instru@coeptech.ac.in
+				</a>
+			
+				<button
+				class="copy-email-button"
+				type="button"
+				data-copy-email="sangramsingdd23.instru@coeptech.ac.in"
+				>
+				<span data-copy-label>COPY EMAIL</span>
+				</button>
+			
+				<span
+				class="copy-email-status"
+				data-copy-status
+				aria-live="polite"
+				></span>
+			
+			</div>
+  
+
+
+
+
+
           <div class="contact-actions">
 			<a class="button button-red"
 				href="https://github.com/Sangram447"
@@ -1607,9 +1640,93 @@
 		}
 
 
+		/* ========================================
+		EMAIL COPY BUTTON
+		======================================== */
+
+		.email-copy-row {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 18px 0;
+		}
+
+		.email-address {
+		color: #34734b;
+		font-size: 14px;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+		}
+
+		.copy-email-button {
+		padding: 8px 12px;
+		border: 1px solid #deded9;
+		border-radius: 3px;
+		background: #ffffff;
+		color: #252522;
+		font-family: "Courier New", monospace;
+		font-size: 12px;
+		letter-spacing: 0.5px;
+		cursor: pointer;
+		transition: border-color 0.2s, color 0.2s;
+		}
+
+		.copy-email-button:hover {
+		border-color: #34734b;
+		color: #34734b;
+		}
+
+		.copy-email-status {
+		color: #34734b;
+		font-family: "Courier New", monospace;
+		font-size: 12px;
+		}
+
+
 
 
   </style>
+
+
+	<script>
+		const copyEmailButton = document.querySelector("[data-copy-email]");
+	
+		const copyEmailLabel = copyEmailButton?.querySelector(
+		"[data-copy-label]"
+		);
+	
+		const copyEmailStatus = document.querySelector(
+		"[data-copy-status]"
+		);
+	
+		copyEmailButton?.addEventListener("click", async () => {
+		const email = copyEmailButton.getAttribute("data-copy-email");
+	
+		if (!email) return;
+	
+		try {
+			await navigator.clipboard.writeText(email);
+	
+			if (copyEmailLabel) {
+			copyEmailLabel.textContent = "COPIED ✓";
+			}
+	
+			if (copyEmailStatus) {
+			copyEmailStatus.textContent = "Email copied to clipboard.";
+			}
+	
+		} catch (error) {
+			if (copyEmailStatus) {
+			copyEmailStatus.textContent =
+				"Unable to copy. Please select the email address manually.";
+			}
+		}
+		});
+	</script>
+	
+
 
 </body>
 </html>
