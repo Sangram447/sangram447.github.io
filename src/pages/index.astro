@@ -760,17 +760,20 @@
 
 
     <!-- FOOTER -->
-    <footer class="footer">
+	<footer class="footer">
 
-      <a class="logo" href="#home">SD.</a>
-
-      <span>DESIGNED & BUILT BY SANGRAMSING DHANAWAT</span>
-
-      <a href="#home">BACK TO TOP ↑</a>
-
-      <span>© 2026–2027</span>
-
-    </footer>
+		<a class="logo" href="#home">SD.</a>
+	  
+		<span>DESIGNED & BUILT BY SANGRAMSING DHANAWAT</span>
+	  
+		<a href="#home">BACK TO TOP ↑</a>
+	  
+		<span class="footer-copyright">
+		  © 2026–2027
+		  <span class="footer-dino" title="A tiny dinosaur says hello!" aria-hidden="true">🦕</span>
+		</span>
+	  
+	  </footer>
 
   </div>
 
@@ -862,8 +865,8 @@
 	width: 100vw;
 	transform: translateX(-50%);
 
-	background: #ffffff;
-	border-bottom: 1px solid #deded9;
+	background: #1F3553;
+	border-bottom: 1px solid #344B65;
 	z-index: -1;
 	pointer-events: none;
 	}
@@ -883,14 +886,14 @@
 	font-weight: bold;
 	letter-spacing: -0.5px;
 	white-space: nowrap;
-	color: #252522;
+	color: #FFFFFF;
 	}
 
 	.nav-note {
 	font-family: "Courier New", monospace;
 	font-size: 13px;
 	letter-spacing: 0.4px;
-	color: #77776f;
+	color: #C5D0DD;
 	}
 
 	/* Navigation links */
@@ -904,14 +907,14 @@
 	}
 
 	.navigation nav a {
-	font-size: 14px;
-	color: #45453f;
-	white-space: nowrap;
-	transition: color 0.2s;
-	}
+		font-size: 14px;
+		color: #E7EDF4;
+		white-space: nowrap;
+		transition: color 0.2s ease;
+		}
 
 	.navigation nav a:hover {
-	color: #34734b;
+		color: #EB7838;
 	}
 
 
@@ -1351,26 +1354,76 @@
        FOOTER
     ================================= */
 
-    .footer {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      border-top: 1px solid #deded9;
-      color: #77776f;
-    }
 
-    .footer .logo {
-      color: #252522;
-      font-size: 23px;
-    }
+	.footer {
+	position: relative;
+	isolation: isolate;
 
-    .footer a:not(.logo):hover {
-      color: #34734b;
-    }
+	min-height: 76px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 14px;
 
+	border-top: none;
+	color: #20252B;
+	}
+
+	/* Full-width orange background */
+
+	.footer::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+
+	background: #EB7838;
+	border-top: 1px solid #C65B2D;
+
+	z-index: -1;
+	pointer-events: none;
+	}
+
+	/* SD logo */
+
+	.footer .logo {
+	color: #20252B;
+	font-size: 23px;
+	}
+
+	/* Footer links */
+
+	.footer a:not(.logo):hover {
+	color: #1F3553;
+	}
+
+	/* Copyright */
+
+	.footer-copyright {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #20252B;
+	}
+
+	/* Tiny dinosaur */
+
+	.footer-dino {
+	display: inline-block;
+	font-size: 15px;
+	line-height: 1;
+	cursor: default;
+	transform-origin: bottom;
+	transition: transform 0.2s ease;
+	}
+
+	.footer-dino:hover {
+	transform: translateY(-4px) rotate(-10deg);
+	}
     /* =================================
        ACCESSIBILITY
     ================================= */
