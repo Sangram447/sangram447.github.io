@@ -379,13 +379,21 @@ if (viewer) {
   let resizeTimer;
 
   function showError(error) {
-    console.error("Unable to load CV:", error);
+  console.error("Unable to load CV:", error);
 
-    if (loading) {
-      loading.textContent =
-        "Unable to display the CV. Please download or open the PDF separately.";
-    }
+  const errorDetails =
+    error instanceof Error
+      ? `${error.name}: ${error.message}`
+      : String(error);
+
+  if (loading) {
+    loading.textContent = `PDF VIEWER ERROR:\n${errorDetails}`;
+    loading.style.whiteSpace = "pre-wrap";
+    loading.style.overflowWrap = "anywhere";
+    loading.style.textAlign = "left";
+    loading.style.color = "#963f35";
   }
+}
 
   async function renderPDF() {
     if (!pdfDocument) return;
