@@ -484,8 +484,11 @@ if (viewer) {
         throw new Error("PDF URL is missing.");
       }
 
-      const loadingTask = pdfjsLib.getDocument(pdfUrl);
-      pdfDocument = await loadingTask.promise;
+      const loadingTask = pdfjsLib.getDocument({
+        url: pdfUrl
+        });
+
+        pdfDocument = await loadingTask.promise;
 
       await renderPDF();
     } catch (error) {
