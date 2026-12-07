@@ -370,8 +370,7 @@ const viewer = document.querySelector("#pdf-viewer");
 const loading = document.querySelector("#pdf-loading");
 
 if (viewer) {
-  const pdfUrl = viewer.getAttribute("data-pdf-url");
-
+  const pdfUrl = "/Sangramsing_Dhanawat_CV.pdf";
   let pdfDocument = null;
   let renderVersion = 0;
   let activeRenderTask = null;
@@ -489,8 +488,9 @@ if (viewer) {
         });
 
         pdfDocument = await loadingTask.promise;
+        await renderPDF();
 
-      await renderPDF();
+      
     } catch (error) {
       showError(error);
     }
