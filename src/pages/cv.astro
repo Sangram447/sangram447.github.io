@@ -56,13 +56,11 @@ const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
           </a>
         </div>
 
-        <!-- Embedded PDF viewer -->
-        <div class="pdf-container">
-         <iframe
-            src={`${cvPath}#toolbar=1&navpanes=0&view=FitH&zoom=page-width`}
-            title="Sangramsing Dhanawat - Resume"
-            loading="lazy"
-          ></iframe>
+        <!-- Responsive PDF.js viewer -->
+        <div class="pdf-container" id="pdf-viewer" data-pdf-url={cvPath}>
+            <div class="pdf-loading" id="pdf-loading">
+            Loading curriculum vitae...
+            </div>
         </div>
 
         <div class="resume-footer">
@@ -223,52 +221,34 @@ const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
       background: #28583a;
     }
 
-    /* PDF Viewer */
+        /* PDF.js Viewer */
 
     .pdf-container {
-      width: 100%;
-      height: 1050px;
-      overflow: hidden;
-      border: 1px solid #deded9;
-      border-radius: 4px;
-      background: #eeeeec;
+    width: 100%;
+    min-height: 400px;
+    overflow: hidden;
+    border: 1px solid #deded9;
+    border-radius: 4px;
+    background: #eeeeec;
+    padding: 16px 0;
     }
 
-    .pdf-container iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #ffffff;
+    .pdf-loading {
+    padding: 40px 15px;
+    text-align: center;
+    color: #77776f;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
     }
 
-    .resume-footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      padding-top: 16px;
-      margin-top: 15px;
-      border-top: 1px solid #deded9;
-      color: #77776f;
-      font-family: "Courier New", monospace;
-      font-size: 12px;
+    .pdf-page {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 18px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
     }
-
-    .resume-footer a {
-      color: #34734b;
-    }
-
-    .back-home {
-      padding: 30px 0 50px;
-      font-family: "Courier New", monospace;
-      font-size: 12px;
-    }
-
-    .back-home a:hover {
-      color: #34734b;
-    }
-
     /* Footer */
 
     footer {
@@ -345,23 +325,15 @@ const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
 
     .pdf-container {
     width: 100%;
-    max-width: 100%;
-    height: 75svh;
-    min-height: 560px;
-    max-height: 820px;
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
+    min-height: 300px;
+    padding: 10px 0;
+    overflow: hidden;
     }
 
-    .pdf-container iframe {
-    display: block;
-    width: 100%;
-    min-width: 0;
+    .pdf-page {
     max-width: 100%;
-    height: 100%;
-    border: none;
+    margin-bottom: 12px;
     }
-
     .resume-footer {
     flex-direction: column;
     align-items: flex-start;
@@ -386,5 +358,104 @@ const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
     }
     }
   </style>
+
+<script>
+    import * as pdfjsLib from "pdfjs-dist";
+    import pdfjsWorker from "pdfjs-dist/build/pdf.worker.mjs?url";
+  
+    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+  
+    const viewer = document.querySelector("#pdf-viewer");
+    const loading = document.querySelector("#pdf-loading");
+  
+    if (viewer) {
+      const pdfUrl = viewer.getAttribute("data-pdf-url");
+  
+      let pdfDocument;
+      let renderVersion = 0;
+  
+      async function renderPDF() {
+        if (!pdfDocument || !viewer) return;
+  
+        const version = ++renderVersion;
+  
+        viewer.querySelectorAll("canvas").forEach(canvas => {
+          canvas.remove();
+        });
+  
+        const containerWidth = viewer.clientWidth;
+  
+        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber++) {
+          if (version !== renderVersion) return;
+  
+          const page = await pdfDocument.getPage(pageNumber);
+          const originalViewport = page.getViewport({ scale: 1 });
+  
+          const scale = containerWidth / originalViewport.width;
+          const viewport = page.getViewport({ scale });
+  
+          const canvas = document.createElement("canvas");
+          const context = canvas.getContext("2d");
+  
+          if (!context) continue;
+  
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  
+          canvas.width = Math.floor(viewport.width * pixelRatio);
+          canvas.height = Math.floor(viewport.height * pixelRatio);
+  
+          canvas.style.width = `${viewport.width}px`;
+          canvas.style.height = `${viewport.height}px`;
+  
+          canvas.className = "pdf-page";
+  
+          viewer.appendChild(canvas);
+  
+          await page.render({
+            canvasContext: context,
+            viewport,
+            transform: [pixelRatio, 0, 0, pixelRatio, 0, 0]
+          }).promise;
+        }
+  
+        if (version === renderVersion) {
+          loading?.remove();
+        }
+      }
+  
+      async function initialisePDF() {
+        try {
+          if (!pdfUrl) throw new Error("PDF URL is missing.");
+  
+          const loadingTask = pdfjsLib.getDocument(pdfUrl);
+          pdfDocument = await loadingTask.promise;
+  
+          await renderPDF();
+        } catch (error) {
+          console.error("Unable to load CV:", error);
+  
+          if (loading) {
+            loading.textContent =
+              "Unable to display the CV. Please use the download or open PDF option below.";
+          }
+        }
+      }
+  
+      let resizeTimer;
+  
+      const resizeObserver = new ResizeObserver(() => {
+        if (!pdfDocument) return;
+  
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          renderPDF();
+        }, 180);
+      });
+  
+      resizeObserver.observe(viewer);
+  
+      initialisePDF();
+    }
+  </script>
 </body>
 </html>
