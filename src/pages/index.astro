@@ -1532,32 +1532,60 @@
   border: 1px solid #deded9;
 }
 
-/* MOBILE */
+	/* MOBILE HERO: PHOTO FIRST */
 
-@media (max-width: 760px) {
-  .hero-main {
-    grid-template-columns: minmax(0, 1fr) 145px;
-    gap: 15px;
-  }
+	@media (max-width: 760px) {
 
-  .hero h1 {
-    font-size: clamp(28px, 7vw, 43px);
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+	.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	padding-top: 32px;
+	min-height: auto;
+	}
 
-  .hero-description {
-    font-size: 13px;
-  }
+	.hero-main {
+	display: contents;
+	}
 
-  .hero-actions {
-    align-items: flex-start;
-  }
+	.portrait {
+	grid-row: 1;
+	width: min(230px, 68vw);
+	height: auto;
+	aspect-ratio: auto;
+	object-fit: contain;
+	justify-self: center;
+	margin: 0 auto 28px;
+	}
 
-  .portrait {
-    width: 145px;
-  }
-}
+	.eyebrow {
+	grid-row: 2;
+	margin-bottom: 18px;
+	}
+
+	.hero-copy {
+	grid-row: 3;
+	width: 100%;
+	}
+
+	.hero h1 {
+	font-size: clamp(32px, 8vw, 43px);
+	white-space: normal;
+	overflow-wrap: anywhere;
+	}
+
+	.hero-description {
+	font-size: 14px;
+	}
+
+	.hero-actions {
+	align-items: flex-start;
+	}
+
+	.hero-footer {
+	grid-row: 4;
+	margin-top: 32px;
+	}
+	}
 
 
 		/* ========================================
