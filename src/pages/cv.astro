@@ -230,7 +230,7 @@ const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
     border: 1px solid #deded9;
     border-radius: 4px;
     background: #eeeeec;
-    padding: 16px 0;
+    padding: 16px;
     }
 
     .pdf-loading {
@@ -360,102 +360,148 @@ const cvPath = "/Sangramsing_Dhanawat_CV.pdf";
   </style>
 
 <script>
-    import * as pdfjsLib from "pdfjs-dist";
-    import pdfjsWorker from "pdfjs-dist/build/pdf.worker.mjs?url";
-  
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
-  
-    const viewer = document.querySelector("#pdf-viewer");
-    const loading = document.querySelector("#pdf-loading");
-  
-    if (viewer) {
-      const pdfUrl = viewer.getAttribute("data-pdf-url");
-  
-      let pdfDocument;
-      let renderVersion = 0;
-  
-      async function renderPDF() {
-        if (!pdfDocument || !viewer) return;
-  
-        const version = ++renderVersion;
-  
-        viewer.querySelectorAll("canvas").forEach(canvas => {
-          canvas.remove();
-        });
-  
-        const containerWidth = viewer.clientWidth;
-  
-        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber++) {
-          if (version !== renderVersion) return;
-  
-          const page = await pdfDocument.getPage(pageNumber);
-          const originalViewport = page.getViewport({ scale: 1 });
-  
-          const scale = containerWidth / originalViewport.width;
-          const viewport = page.getViewport({ scale });
-  
-          const canvas = document.createElement("canvas");
-          const context = canvas.getContext("2d");
-  
-          if (!context) continue;
-  
-          const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  
-          canvas.width = Math.floor(viewport.width * pixelRatio);
-          canvas.height = Math.floor(viewport.height * pixelRatio);
-  
-          canvas.style.width = `${viewport.width}px`;
-          canvas.style.height = `${viewport.height}px`;
-  
-          canvas.className = "pdf-page";
-  
-          viewer.appendChild(canvas);
-  
-          await page.render({
-            canvasContext: context,
-            viewport,
-            transform: [pixelRatio, 0, 0, pixelRatio, 0, 0]
-          }).promise;
-        }
-  
-        if (version === renderVersion) {
-          loading?.remove();
-        }
-      }
-  
-      async function initialisePDF() {
-        try {
-          if (!pdfUrl) throw new Error("PDF URL is missing.");
-  
-          const loadingTask = pdfjsLib.getDocument(pdfUrl);
-          pdfDocument = await loadingTask.promise;
-  
-          await renderPDF();
-        } catch (error) {
-          console.error("Unable to load CV:", error);
-  
-          if (loading) {
-            loading.textContent =
-              "Unable to display the CV. Please use the download or open PDF option below.";
-          }
-        }
-      }
-  
-      let resizeTimer;
-  
-      const resizeObserver = new ResizeObserver(() => {
-        if (!pdfDocument) return;
-  
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          renderPDF();
-        }, 180);
-      });
-  
-      resizeObserver.observe(viewer);
-  
-      initialisePDF();
+    
+import * as pdfjsLib from "pdfjs-dist";
+import pdfjsWorker from "pdfjs-dist/build/pdf.worker.mjs?url";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+
+const viewer = document.querySelector("#pdf-viewer");
+const loading = document.querySelector("#pdf-loading");
+
+if (viewer) {
+  const pdfUrl = viewer.getAttribute("data-pdf-url");
+
+  let pdfDocument = null;
+  let renderVersion = 0;
+  let activeRenderTask = null;
+  let lastRenderedWidth = 0;
+  let resizeTimer;
+
+  function showError(error) {
+    console.error("Unable to load CV:", error);
+
+    if (loading) {
+      loading.textContent =
+        "Unable to display the CV. Please download or open the PDF separately.";
     }
+  }
+
+  async function renderPDF() {
+    if (!pdfDocument) return;
+
+    const version = ++renderVersion;
+
+    // Cancel any rendering already in progress.
+    if (activeRenderTask) {
+      const previousTask = activeRenderTask;
+      activeRenderTask = null;
+      previousTask.cancel();
+
+      try {
+        await previousTask.promise;
+      } catch {
+        // Expected when a previous render is cancelled.
+      }
+    }
+
+    if (version !== renderVersion) return;
+
+    const containerWidth = viewer.clientWidth;
+
+    if (containerWidth <= 0) return;
+
+    viewer.querySelectorAll("canvas").forEach(canvas => canvas.remove());
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    for (
+      let pageNumber = 1;
+      pageNumber <= pdfDocument.numPages;
+      pageNumber++
+    ) {
+      if (version !== renderVersion) return;
+
+      const page = await pdfDocument.getPage(pageNumber);
+      const originalViewport = page.getViewport({ scale: 1 });
+
+      const scale = containerWidth / originalViewport.width;
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+
+      if (!context) {
+        throw new Error("Unable to create PDF canvas.");
+      }
+
+      canvas.width = Math.floor(viewport.width * pixelRatio);
+      canvas.height = Math.floor(viewport.height * pixelRatio);
+
+      canvas.style.width = `${viewport.width}px`;
+      canvas.style.height = `${viewport.height}px`;
+      canvas.className = "pdf-page";
+
+      viewer.appendChild(canvas);
+
+      const task = page.render({
+        canvasContext: context,
+        viewport,
+        transform: [pixelRatio, 0, 0, pixelRatio, 0, 0]
+      });
+
+      activeRenderTask = task;
+
+      try {
+        await task.promise;
+      } catch (error) {
+        if (version !== renderVersion) return;
+        throw error;
+      }
+
+      if (activeRenderTask === task) {
+        activeRenderTask = null;
+      }
+    }
+
+    if (version === renderVersion) {
+      lastRenderedWidth = containerWidth;
+      loading?.remove();
+    }
+  }
+
+  async function initialisePDF() {
+    try {
+      if (!pdfUrl) {
+        throw new Error("PDF URL is missing.");
+      }
+
+      const loadingTask = pdfjsLib.getDocument(pdfUrl);
+      pdfDocument = await loadingTask.promise;
+
+      await renderPDF();
+    } catch (error) {
+      showError(error);
+    }
+  }
+
+  // Re-render only when the actual available width changes.
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+      if (
+        pdfDocument &&
+        Math.abs(viewer.clientWidth - lastRenderedWidth) > 1
+      ) {
+        renderPDF().catch(showError);
+      }
+    }, 250);
+  });
+
+  initialisePDF();
+}
+
   </script>
 </body>
 </html>
