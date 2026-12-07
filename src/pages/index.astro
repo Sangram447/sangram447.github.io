@@ -1848,6 +1848,213 @@
 	}
 
 
+	/* ========================================
+	MOBILE LAYOUT FIXES
+	Desktop layout remains unchanged.
+	======================================== */
+
+	@media (max-width: 760px) {
+
+	/* Prevent horizontal scrolling */
+	:global(html),
+	:global(body) {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+	}
+
+	.container {
+	width: 100%;
+	max-width: 100%;
+	padding-left: 22px;
+	padding-right: 22px;
+	}
+
+	/* Compact sticky navigation */
+	.navigation {
+	width: 100%;
+	gap: 8px;
+	}
+
+	.navigation nav {
+	width: 100%;
+	flex-wrap: wrap;
+	gap: 8px 15px;
+	}
+
+	/* Hero: give text the available width */
+	.hero {
+	padding-top: 45px;
+	min-height: auto;
+	}
+
+	.hero-main {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 22px;
+	}
+
+	.hero-copy {
+	width: 100%;
+	min-width: 0;
+	}
+
+	.hero h1 {
+	font-size: clamp(36px, 10vw, 46px);
+	letter-spacing: -1.5px;
+	white-space: normal;
+	overflow-wrap: break-word;
+	}
+
+	.hero-description {
+	max-width: 100%;
+	font-size: 15px;
+	}
+
+	.portrait {
+	width: 125px;
+	max-width: 100%;
+	justify-self: start;
+	}
+
+	.hero-actions {
+	gap: 10px;
+	}
+
+	.hero-actions .button {
+	max-width: 100%;
+	}
+
+	/* Main sections: stack labels above content */
+	.section {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	padding: 42px 0;
+	}
+
+	.section-label {
+	padding-top: 0;
+	}
+
+	.section-body {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	}
+
+	.section-body h2,
+	.contact-body h2 {
+	font-size: clamp(30px, 8vw, 38px);
+	overflow-wrap: break-word;
+	}
+
+	/* Education */
+	.education {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+	}
+
+	/* Research interests */
+	.interest {
+	grid-template-columns: 32px minmax(0, 1fr);
+	gap: 12px;
+	}
+
+	/* Projects */
+	.project {
+	min-width: 0;
+	}
+
+	.project h3,
+	.project p {
+	max-width: 100%;
+	overflow-wrap: break-word;
+	}
+
+	.project-top,
+	.project-bottom {
+	align-items: flex-start;
+	}
+
+	.tags {
+	max-width: 100%;
+	}
+
+	/* Project photographs */
+	.ecg-gallery {
+	grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ecg-gallery figure {
+	min-width: 0;
+	}
+
+	.ecg-gallery img {
+	width: 100%;
+	}
+
+	/* Videos */
+	.ecg-video-list,
+	.drdo-video-grid {
+	grid-template-columns: minmax(0, 1fr);
+	}
+
+	video {
+	max-width: 100%;
+	}
+
+	/* Experience and skills */
+	.timeline-item {
+	min-width: 0;
+	}
+
+	.skill-row {
+	min-width: 0;
+	}
+
+	.skill-row p {
+	overflow-wrap: anywhere;
+	}
+
+	/* Contact section */
+	.contact-section {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	}
+
+	.contact-body {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	}
+
+	.email-copy-row {
+	align-items: flex-start;
+	}
+
+	.email-address {
+	overflow-wrap: anywhere;
+	}
+
+	/* Footer */
+	.footer {
+	gap: 16px;
+	padding: 20px 0;
+	}
+
+	.footer > span,
+	.footer > a {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	}
+
+	/* Sticky navigation anchor offset */
+	:global(html) {
+	scroll-padding-top: 190px;
+	}
+	}
+
+
+
   </style>
 
 
