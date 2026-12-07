@@ -2054,6 +2054,83 @@
 	}
 
 
+	/* ========================================
+	PHASE 1 — MOBILE EXPERIENCE TIMELINE
+	======================================== */
+
+	@media (max-width: 760px) {
+
+	/* Stack date above experience details */
+	.timeline {
+	width: 100%;
+	}
+
+	.timeline-item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+	padding: 24px 0;
+	width: 100%;
+	}
+
+	.timeline-date {
+	display: block;
+	margin: 0 0 4px;
+	font-size: 13px;
+	}
+
+	.timeline-item > div {
+	width: 100%;
+	min-width: 0;
+	}
+
+	.timeline-item h3 {
+	font-size: 24px;
+	line-height: 1.35;
+	overflow-wrap: break-word;
+	}
+
+	.timeline-item p {
+	max-width: 100%;
+	font-size: 15px;
+	line-height: 1.75;
+	}
+
+	/* DRDO video demonstrations */
+	.drdo-media {
+	width: 100%;
+	max-width: 100%;
+	margin-top: 22px;
+	}
+
+	.drdo-video-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	width: 100%;
+	gap: 20px;
+	}
+
+	.drdo-video-card {
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	}
+
+	.drdo-video-card video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
+	}
+
+	.drdo-video-card figcaption {
+	font-size: 13px;
+	line-height: 1.6;
+	}
+	}
+
+
 
   </style>
 
