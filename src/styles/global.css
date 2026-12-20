@@ -5,18 +5,26 @@
    ========================================================== */
 
 :root {
-  --bg: #f3f2ee;
-  --surface: #fbfaf7;
+  --bg: #ffffff;
+  --surface: #fafafa;
   --media-bg: #ffffff;
   --text: #1d1d1b;
   --text-soft: #3f3e3a;
-  --muted: #6e6d66;
-  --faint: #9a988f;
-  --rule: #dcdad3;
-  --rule-soft: #e7e5df;
+  --muted: #6b6b66;
+  --faint: #9a9a94;
+  --rule: #e2e2df;
+  --rule-soft: #ececea;
   --accent: #2f4f8f;
   --accent-soft: #e4e9f3;
   --live: #3c7d52;
+
+  /* Brand colours for the header and footer (same in both themes) */
+  --navy: #1f3553;
+  --navy-line: #344b65;
+  --navy-text: #c5d0dd;
+  --orange: #eb7838;
+  --orange-line: #c65b2d;
+  --graphite: #20252b;
 
   --serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
   --sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;

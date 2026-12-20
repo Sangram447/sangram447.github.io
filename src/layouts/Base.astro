@@ -22,8 +22,7 @@ const home = active === "home" ? "" : "/";
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#1f3553" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>{title}</title>
 
@@ -76,9 +75,8 @@ const home = active === "home" ? "" : "/";
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--bg);
-    transition: background-color 0.25s ease;
-    border-bottom: 1px solid var(--rule);
+    background: var(--navy);
+    border-bottom: 1px solid var(--navy-line);
   }
 
   .header-inner {
@@ -95,6 +93,7 @@ const home = active === "home" ? "" : "/";
     font-weight: 500;
     letter-spacing: -0.01em;
     white-space: nowrap;
+    color: #ffffff;
   }
 
   .site-nav {
@@ -108,24 +107,28 @@ const home = active === "home" ? "" : "/";
     font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--navy-text);
     transition: color 0.2s ease;
   }
 
-  .site-nav a:hover,
+  .site-nav a:hover {
+    color: var(--orange);
+  }
+
   .site-nav a[aria-current="page"] {
-    color: var(--text);
+    color: #ffffff;
   }
 
   .nav-divider {
     width: 1px;
     height: 18px;
-    background: var(--rule);
+    background: var(--navy-line);
   }
 
   .site-footer {
     margin-top: 40px;
-    border-top: 1px solid var(--rule);
+    background: var(--orange);
+    border-top: 1px solid var(--orange-line);
   }
 
   .footer-inner {
@@ -138,7 +141,7 @@ const home = active === "home" ? "" : "/";
     font-family: var(--mono);
     font-size: 12px;
     letter-spacing: 0.06em;
-    color: var(--muted);
+    color: var(--graphite);
   }
 
   .footer-right {
@@ -148,7 +151,7 @@ const home = active === "home" ? "" : "/";
   }
 
   .footer-right a:hover {
-    color: var(--text);
+    color: var(--navy);
   }
 
   .footer-dino {
@@ -185,7 +188,7 @@ const home = active === "home" ? "" : "/";
       gap: 18px;
     }
 
-    .site-nav :global(.theme-toggle) {
+    .site-nav :global(.theme-switch) {
       margin-left: auto;
     }
 
