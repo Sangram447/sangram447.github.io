@@ -3,7 +3,7 @@
 // They are labelled "Schematic" on the card, so they read as illustrations, not results.
 
 interface Props {
-  kind: "smc-ude" | "sopdt" | "cascade";
+  kind: "smc-ude" | "three-loop" | "hil" | "rfid" | "sopdt" | "cascade";
   label: string;
 }
 
@@ -63,6 +63,98 @@ function sopdtPath() {
       <path d="M165 103 L168 100 L171 103" class="line thin" />
       <text x="36" y="94" class="t s">−</text>
       <text x="166" y="94" class="t s">−</text>
+    </svg>
+  )}
+
+  {kind === "three-loop" && (
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <defs>
+        <marker id="arr-t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" class="fill" />
+        </marker>
+      </defs>
+      <g class="line" marker-end="url(#arr-t)">
+        <path d="M6 70 H19" />
+        <path d="M33 70 H42" />
+        <path d="M80 70 H91" />
+        <path d="M105 70 H114" />
+        <path d="M152 70 H161" />
+        <path d="M175 70 H184" />
+        <path d="M216 70 H228" />
+        <path d="M288 70 H314" />
+        <path d="M262 88 V112 H168 V79" />
+        <path d="M250 112 V138 H98 V79" />
+        <path d="M300 70 V168 H26 V79" />
+      </g>
+      <circle cx="26" cy="70" r="7" class="node" />
+      <circle cx="98" cy="70" r="7" class="node" />
+      <circle cx="168" cy="70" r="7" class="node" />
+      <rect x="42" y="56" width="38" height="28" rx="3" class="box accent" />
+      <rect x="114" y="56" width="38" height="28" rx="3" class="box accent" />
+      <rect x="184" y="56" width="32" height="28" rx="3" class="box accent" />
+      <rect x="228" y="52" width="60" height="36" rx="3" class="box" />
+      <text x="61" y="74" class="t strong">K_A</text>
+      <text x="133" y="74" class="t strong">ωᵢ/s</text>
+      <text x="200" y="74" class="t strong">K_R</text>
+      <text x="258" y="74" class="t strong">Missile</text>
+      <text x="6" y="62" class="t s start">a_c</text>
+      <text x="314" y="62" class="t s end">a</text>
+      <text x="214" y="106" class="t s">q · rate loop</text>
+      <text x="160" y="152" class="t s">synthetic stability loop</text>
+      <text x="160" y="184" class="t s">acceleration loop</text>
+    </svg>
+  )}
+
+  {kind === "hil" && (
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <defs>
+        <marker id="arr-h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" class="fill" />
+        </marker>
+      </defs>
+      <rect x="12" y="52" width="108" height="96" rx="4" class="box" />
+      <rect x="200" y="52" width="108" height="96" rx="4" class="box accent" />
+      <rect x="214" y="96" width="80" height="38" rx="3" class="box accent dashed" />
+      <g class="line" marker-end="url(#arr-h)">
+        <path d="M120 84 H198" />
+        <path d="M200 120 H122" />
+      </g>
+      <text x="66" y="78" class="t strong">Simulink</text>
+      <text x="66" y="96" class="t s">pitch plant</text>
+      <text x="66" y="112" class="t s">+ disturbance</text>
+      <text x="66" y="132" class="t s">PC</text>
+      <text x="254" y="76" class="t strong">STM32</text>
+      <text x="254" y="113" class="t s">ESO +</text>
+      <text x="254" y="126" class="t s">autopilot</text>
+      <text x="160" y="76" class="t s">θ, q</text>
+      <text x="160" y="136" class="t s">δ fin</text>
+      <text x="160" y="104" class="t s">serial</text>
+    </svg>
+  )}
+
+  {kind === "rfid" && (
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <g class="line">
+        <rect x="58" y="60" width="70" height="80" rx="8" />
+        <rect x="66" y="68" width="54" height="64" rx="6" />
+        <rect x="74" y="76" width="38" height="48" rx="4" />
+        <rect x="192" y="60" width="70" height="80" rx="8" class="accent" />
+        <rect x="200" y="68" width="54" height="64" rx="6" class="accent" />
+        <rect x="208" y="76" width="38" height="48" rx="4" class="accent" />
+      </g>
+      <g class="line dashed">
+        <path d="M128 78 C 150 60, 170 60, 192 78" />
+        <path d="M128 100 C 150 92, 170 92, 192 100" />
+        <path d="M128 122 C 150 140, 170 140, 192 122" />
+      </g>
+      <path d="M58 100 H30" class="line" />
+      <path d="M262 100 H290" class="line" />
+      <text x="93" y="160" class="t strong">Tx coil</text>
+      <text x="227" y="160" class="t strong">Rx coil</text>
+      <text x="160" y="118" class="t s">M</text>
+      <text x="160" y="44" class="t s">13.56 MHz · inductive coupling</text>
+      <text x="30" y="92" class="t s start">src</text>
+      <text x="290" y="92" class="t s end">load</text>
     </svg>
   )}
 
@@ -158,6 +250,7 @@ function sopdtPath() {
     opacity: 0.6;
   }
 
+  .line .accent,
   .line.accent {
     stroke: var(--accent);
   }

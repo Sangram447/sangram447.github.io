@@ -7,7 +7,7 @@ const email = "sangramsing.dd@gmail.com";
 
 type Media =
   | { type: "video"; src: string; poster: string; label: string; fit?: "cover" | "contain"; sim?: boolean }
-  | { type: "schematic"; kind: "smc-ude" | "sopdt" | "cascade"; label: string };
+  | { type: "schematic"; kind: "smc-ude" | "three-loop" | "hil" | "rfid"; label: string };
 
 interface Project {
   category: string;
@@ -20,6 +20,8 @@ interface Project {
   tags: string[];
   media: Media;
   gallery?: { src: string; alt: string; caption: string }[];
+  /** Show gallery images one per row at full width (for wide diagrams) */
+  galleryWide?: boolean;
   extraVideo?: { src: string; poster: string; label: string; caption: string };
 }
 
@@ -29,27 +31,33 @@ const projects: Project[] = [
     status: "Ongoing",
     ongoing: true,
     title: "Robust Balance & Walking Control of a NAO Humanoid Robot",
-    meta: "COEP · DRDO collaboration · 2026–2027",
+    meta: "B.Tech. project · with DRDO · Sep 2026 – Present",
     summary:
-      "Robust balance and walking control of a NAO humanoid using Sliding Mode Control (SMC) with an Uncertainty and Disturbance Estimator (UDE).",
+      "A robust control framework for humanoid balance and walking: Sliding Mode Control (SMC) augmented with an Uncertainty and Disturbance Estimator (UDE). Multibody simulations on the NAO are complete; hardware validation is next.",
     details: [
-      "The work includes controller development, mathematical modelling and simulation, followed by hardware implementation on the NAO humanoid robot.",
+      "Responsible for dynamic modelling and controller simulation. In MATLAB/Simulink, the CoM tracked a reference model under 5% and 10% model uncertainty and a 20-fold increase in disturbance amplitude, converging in about 0.6 s without prior knowledge of the uncertainty bounds.",
+      "Extended the design to two-axis (x–y) LIPM dynamics and completed the multibody simulations on a Simscape Multibody NAO model, ahead of hardware validation on the robot.",
     ],
-    tags: ["Sliding Mode Control", "UDE", "Humanoid Robotics", "MATLAB", "Simulink"],
+    tags: ["Sliding Mode Control", "UDE", "LIPM", "Simscape Multibody", "MATLAB / Simulink"],
     media: { type: "schematic", kind: "smc-ude", label: "Block diagram of sliding mode control with an uncertainty and disturbance estimator around the NAO robot" },
+    galleryWide: true,
+    gallery: [
+      { src: "/projects/nao/simulink-top.webp", alt: "Simulink model of the NAO implementation with the SMC + UDE controller, LIPM plant, inverse kinematics and robot model", caption: "Simulink model: NAO implementation with SMC + UDE" },
+      { src: "/projects/nao/simulink-ctrl.webp", alt: "Inside the SMC + UDE controller subsystem: sliding surface, equivalent control and UDE terms", caption: "Inside the SMC + UDE controller subsystem" },
+    ],
   },
   {
     category: "Humanoid Locomotion",
     status: "Research internship",
     title: "Reduced-Order Models for Humanoid Balance and Walking",
-    meta: "R&DE (Engineers), DRDO · May–Aug 2026",
+    meta: "CSTAR, DRDO · May – Aug 2026",
     summary:
-      "Studied LIPM, LIPPFM and Three-Mass LIPM (3MLIPM) for humanoid balance and locomotion, with push-recovery and walking simulations in Simscape Multibody.",
+      "Implemented the 3D LIPM, LIPPFM and Three-Mass LIPM (3MLIPM) for balance and walking analysis. Arm windmilling (LIPPFM) cut push-recovery time by 80%, from 2.5 s to 0.5 s.",
     details: [
-      "Implemented LIPM and LIPPFM push-recovery simulations on a Simscape Multibody model of the NAO H25 V4 humanoid. Studied two 3MLIPM formulations for state-feedback tracking, ZMP analysis and walking trajectory generation.",
-      "Generated hip and swing-foot trajectories, applied inverse kinematics to obtain joint trajectories, and evaluated the resulting motion using the WalkMan multibody model.",
+      "Implemented LIPM and LIPPFM push-recovery controllers on a Simscape Multibody NAO model. At a 9.84 N push, arm windmilling (LIPPFM) cut recovery time from 2.5 s to 0.5 s, but extended the largest recoverable push by only about 0.6%.",
+      "Implemented two 3MLIPM formulations for state-feedback tracking/ZMP analysis and walking-trajectory generation; applied inverse kinematics and evaluated joint trajectories on a WalkMan multibody model in Simscape Multibody.",
     ],
-    tags: ["LIPM", "LIPPFM", "3MLIPM", "ZMP", "Simscape Multibody"],
+    tags: ["LIPM", "LIPPFM", "3MLIPM", "ZMP", "Inverse Kinematics", "Simscape Multibody"],
     media: {
       type: "video",
       src: "/projects/drdo/walkman-periodic-walking.mp4",
@@ -59,14 +67,40 @@ const projects: Project[] = [
     },
   },
   {
+    category: "Flight Control",
+    status: "B.Tech. project I",
+    title: "Missile Dynamics Modelling and Three-Loop Acceleration Autopilot",
+    meta: "B.Tech. Project Stage-I · Semester 5",
+    summary:
+      "Reproduced a missile dynamics model from the research literature using linearised state-space representations, then designed and simulated a conventional three-loop acceleration autopilot.",
+    details: [
+      "Studied missile response and acceleration tracking with the three-loop autopilot in simulation.",
+    ],
+    tags: ["State-Space Modelling", "Linearisation", "Autopilot Design", "MATLAB / Simulink"],
+    media: { type: "schematic", kind: "three-loop", label: "Block diagram of a three-loop acceleration autopilot" },
+  },
+  {
+    category: "Robust Control · HIL",
+    status: "B.Tech. project II",
+    title: "Robust Missile Pitch-Angle Control with Hardware-in-the-Loop Validation",
+    meta: "B.Tech. Project Stage-II · Semester 6",
+    summary:
+      "Implemented an Extended State Observer (ESO)-based robust pitch autopilot from published research and studied angle tracking under model uncertainty and external disturbances.",
+    details: [
+      "Evaluated controller performance in simulation and on a hardware-in-the-loop setup, interfacing an STM32 microcontroller with the simulated plant.",
+    ],
+    tags: ["Extended State Observer", "Robust Control", "STM32", "Hardware-in-the-Loop"],
+    media: { type: "schematic", kind: "hil", label: "Hardware-in-the-loop setup: Simulink plant on a PC connected to an STM32 running the ESO-based autopilot" },
+  },
+  {
     category: "Biomedical Instrumentation",
     status: "Engineering project",
     title: "Portable ECG Monitoring System for Rural Clinics",
-    meta: "Analog & embedded systems",
+    meta: "Analog front-end, signal conditioning & embedded acquisition",
     summary:
-      "A modular ECG platform for noisy, power-unstable environments: analog front-end, ADC and ESP32-based embedded processing.",
+      "A modular ECG platform for noisy, power-unstable environments: analog front-end, ADC and ESP32-based processing.",
     details: [
-      "Implemented instrumentation-amplifier signal conditioning, analog high-pass and low-pass filtering, digital baseline correction, and 50 Hz interference rejection. Integrated right-leg-drive noise reduction, lead-off detection, battery operation, and ECG record storage and transfer.",
+      "Implemented instrumentation-amplifier signal conditioning, analog high-/low-pass filtering, digital baseline correction, and 50 Hz interference rejection; integrated right-leg-drive noise reduction, lead-off detection, battery operation, and record storage/transfer.",
     ],
     tags: ["Analog Front-End", "Signal Conditioning", "ESP32", "Embedded Systems"],
     media: {
@@ -89,41 +123,34 @@ const projects: Project[] = [
     },
   },
   {
-    category: "System Identification",
-    status: "Academic work",
-    title: "System Identification of a Distillation Column",
-    meta: "Process control",
+    category: "RF Instrumentation",
+    status: "Engineering project",
+    title: "HF RFID System Prototype: Inductive Coupling and Impedance Matching",
+    meta: "13.56 MHz two-coil prototype",
     summary:
-      "Dynamic process modelling from distillation column data, with ARX and second-order-plus-dead-time (SOPDT) models built in the MATLAB System Identification Toolbox.",
-    details: [],
-    tags: ["System Identification", "ARX", "SOPDT", "MATLAB"],
-    media: { type: "schematic", kind: "sopdt", label: "Sketch of a second-order-plus-dead-time step response" },
-  },
-  {
-    category: "Process Instrumentation",
-    status: "Academic work",
-    title: "Cascade Temperature Control of a Heat Exchanger",
-    meta: "Process control engineering",
-    summary:
-      "Instrumentation and control design for a heat exchanger: cascade temperature control, process measurement, control loops and instrumentation documentation.",
-    details: [],
-    tags: ["Process Control", "Instrumentation", "Cascade Control"],
-    media: { type: "schematic", kind: "cascade", label: "Block diagram of a cascade temperature control loop" },
+      "Designed and tested a two-coil inductive system, analysing mutual inductance and impedance matching to optimise voltage and current transfer.",
+    details: [
+      "Used an oscilloscope, function generator and LCR meter to evaluate coupling and optimise voltage/current performance.",
+    ],
+    tags: ["Inductive Coupling", "Impedance Matching", "Mutual Inductance", "RF Measurement"],
+    media: { type: "schematic", kind: "rfid", label: "Two inductively coupled coils at 13.56 MHz" },
   },
 ];
 
 const interests = [
-  { title: "Control Systems", text: "Robust control, sliding mode control, disturbance estimation and control system design." },
-  { title: "Robotics", text: "Humanoid robotics, balance control, locomotion and robot dynamics." },
-  { title: "System Modelling", text: "System identification, mathematical modelling and simulation of dynamical systems." },
-  { title: "Instrumentation", text: "Sensors, measurement systems, process control and industrial automation." },
+  { title: "Robotics & Autonomous Systems", text: "Humanoid balance and locomotion, and the interaction of physical dynamics, sensing and feedback control." },
+  { title: "Nonlinear & Robust Control", text: "Sliding mode control, disturbance and state estimation (UDE, ESO), and control under model uncertainty." },
+  { title: "Dynamical Systems & Modelling", text: "Reduced-order and multibody models, state-space modelling, linearisation and simulation." },
+  { title: "Mechatronics & Embedded Systems", text: "Microcontrollers, sensor interfacing, real-time data acquisition and hardware-in-the-loop testing." },
 ];
 
 const skills = [
-  { label: "Simulation", items: "MATLAB · Simulink · Simscape Multibody" },
-  { label: "Programming", items: "Python · C++" },
-  { label: "Control & modelling", items: "Sliding Mode Control · System Identification · Mathematical Modelling · Process Control" },
-  { label: "Tools", items: "Git · GitHub · VS Code · LaTeX" },
+  { label: "Control & modelling", items: "PID & classical control · State-space modelling · Linearisation · Nonlinear control · Robust control · Dynamical-system modelling" },
+  { label: "Programming", items: "C · C++ · Python · Embedded C" },
+  { label: "Embedded systems", items: "STM32 · ESP32 · Arduino · Sensor interfacing · Real-time data acquisition · Basic embedded ML" },
+  { label: "Software & tools", items: "MATLAB · Simulink · Simscape Multibody · Proteus · Power BI · Ubuntu · Git · LaTeX" },
+  { label: "Other", items: "Signal processing · Analog circuit prototyping · Instrumentation & measurement" },
+  { label: "Coursework", items: "Automatic Control Systems (10/10) · Control System Design · Nonlinear Control · Digital Signal Processing · Signals & Systems · Fundamentals of Machine Learning · Data Structures & Algorithms · Microcontrollers · Sensors & Transducers" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -202,12 +229,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
         <p class="lead">Hi, I'm Sangramsing.</p>
         <p>
           I'm a final-year B.Tech. student in Instrumentation and Control Engineering at
-          COEP Technological University, Pune. My interests lie at the intersection of
-          control theory, robotics, system modelling and engineering implementation.
+          COEP Technological University, Pune, with a minor in Quantum Computing. I'm
+          interested in robotics and autonomous systems, particularly the interaction of
+          physical dynamics, sensing and feedback control.
         </p>
         <p>
-          I'm currently working on robust balance and walking control of a NAO humanoid
-          robot, combining control theory, simulation and hardware implementation.
+          My project work spans dynamical-system modelling, classical and robust control,
+          robotics and embedded sensing. I'm currently developing a robust SMC + UDE
+          controller for balance and walking of a NAO humanoid robot, in collaboration with DRDO.
         </p>
 
         <ul class="interests">
@@ -264,7 +293,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
                     {p.details.map((d) => <p>{d}</p>)}
 
                     {p.gallery && (
-                      <div class="gallery">
+                      <div class:list={["gallery", { wide: p.galleryWide }]}>
                         {p.gallery.map((g) => (
                           <figure>
                             <button class="zoom" type="button" aria-label={`Enlarge: ${g.caption}`}>
@@ -304,12 +333,37 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <li>
             <span class="when">May – Aug 2026</span>
             <div>
-              <h3>Research Intern · R&amp;DE (Engineers), DRDO</h3>
+              <h3>Research Intern · CSTAR, DRDO</h3>
               <p>
-                Reduced-order models for humanoid balance and locomotion (LIPM, LIPPFM, 3MLIPM):
-                push-recovery simulations on a Simscape model of the NAO H25 V4, ZMP analysis,
-                walking trajectory generation and inverse kinematics.{" "}
+                Reduced-order humanoid models (3D LIPM, LIPPFM, 3MLIPM) for balance and walking.
+                Push-recovery controllers on a Simscape Multibody NAO model, where arm
+                windmilling cut recovery time by 80%, plus 3MLIPM walking-trajectory generation
+                with inverse kinematics on a WalkMan model.{" "}
                 <a class="text-link" href="#work">See the work above</a>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="when">May – Jul 2025</span>
+            <div>
+              <h3>Intern · Virtual Labs (NMEICT), Ministry of Education</h3>
+              <p>
+                Built an ESP32-CAM analog water-meter digitisation system: image preprocessing,
+                a CNN digit-recognition model trained from scratch, deep-sleep power management
+                and wireless transmission of readings to a MySQL server. After exploring on-device
+                inference, moved inference to a host PC for accuracy; the fine-tuned model read
+                16 of 23 real municipal meter images. Demonstrated at the inauguration of COEP's
+                Water Research Laboratory.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="when">May – Jun 2024</span>
+            <div>
+              <h3>Intern · Prachetas Foundation</h3>
+              <p>
+                Community outreach: event planning, logistics coordination, volunteer management
+                and outreach-content creation.
               </p>
             </div>
           </li>
@@ -317,7 +371,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
             <span class="when">2023 – Present</span>
             <div>
               <h3>COEP Technological University</h3>
-              <p>B.Tech. in Instrumentation and Control Engineering · Expected graduation August 2027</p>
+              <p>
+                B.Tech. in Instrumentation and Control Engineering, Minor in Quantum Computing ·
+                CGPA 8.42/10 (through Semester 6) · Expected graduation August 2027
+              </p>
             </div>
           </li>
         </ol>
@@ -749,6 +806,20 @@ const pad = (n: number) => String(n).padStart(2, "0");
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin: 14px 0;
+  }
+
+  .gallery.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery.wide .zoom img {
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #ffffff;
+  }
+
+  .gallery.wide .zoom:hover img {
+    transform: none;
   }
 
   .gallery figure,
